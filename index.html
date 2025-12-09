@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita 🌹</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos personalizados: Tema romántico pastel mejorado */
+        :root {
+            --color-primary: #f5f0f6; /* Lila muy pálido, casi blanco */
+            --color-accent: #a855f7; /* Violeta */
+            --color-secondary: #ec4899; /* Rosa fuerte (Pink) */
+            --color-gradient: linear-gradient(135deg, #f5f0f6 0%, #e0c3fc 100%);
+            --color-shadow: 0 10px 30px rgba(168, 85, 247, 0.10);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--color-gradient);
+            color: #333;
+            overflow-x: hidden;
+            transition: background 0.5s;
+        }
+
+        /* Animación de rotación y cambio de color para emojis flotantes */
+        @keyframes emojiSpinColor {
+            0% { transform: rotate(0deg); color: #a855f7; }
+            50% { transform: rotate(180deg); color: #ec4899; }
+            100% { transform: rotate(360deg); color: #a855f7; }
+        }
+        
+        /* Efecto de entrada: fade-in, escala y desplazamiento desde abajo */
+        @keyframes entradaMagica {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.85) rotate(-6deg);
+            }
+            60% {
+                opacity: 0.7;
+                transform: translateY(-8px) scale(1.05) rotate(2deg);
+            }
+            80% {
+                opacity: 1;
+                transform: translateY(0px) scale(1.02) rotate(-1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        /* Resplandor pastel animado */
+        @keyframes pastelGlow {
+            0%, 100% { box-shadow: 0 0 0 0px var(--color-accent, #a855f7); }
+            50% { box-shadow: 0 0 24px 8px var(--color-secondary, #ec4899); }
+        }
+        
+        /* Animación de "Brillo Suave" para el título */
+        @keyframes soft-glow {
+            0%, 100% { color: var(--color-accent); text-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+            50% { color: var(--color-secondary); text-shadow: 0 0 24px rgba(236, 72, 153, 0.7); }
+        }
+
+        .titulo-romance {
+            animation: soft-glow 3s infinite alternate;
+            line-height: 0.9;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Galería responsiva y animada */
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 2rem;
+        }
+
+        .item-galeria {
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: var(--color-shadow);
+            transition: transform 0.4s cubic-bezier(.4,2,.3,1), box-shadow 0.4s;
+            cursor: pointer;
+            border: 1.5px solid #e0e0e0;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            animation: fadeInUp 1.2s forwards;
+        }
+        .item-galeria:nth-child(2) { animation-delay: 0.2s; }
+        .item-galeria:nth-child(3) { animation-delay: 0.4s; }
+        .item-galeria:nth-child(4) { animation-delay: 0.6s; }
+        .item-galeria:nth-child(5) { animation-delay: 0.8s; }
+        .item-galeria:nth-child(6) { animation-delay: 1s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .item-galeria:hover {
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.25);
+            border-color: var(--color-accent);
+        }
+
+        .item-galeria img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            pointer-events: none;
+            box-shadow: 0 4px 16px rgba(236, 72, 153, 0.10);
+            border: 1px solid #f5f0f6;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            transition: transform 0.4s cubic-bezier(.4,2,.3,1), box-shadow 0.4s;
+            /* Aplicación de animaciones combinadas a todas las imágenes de la galería */
+            animation: floatSoft 4s ease-in-out infinite, pastelGlow 3.5s ease-in-out infinite;
+        }
+
+        /* Overlay romántico al pasar el mouse */
+        .overlay-romantico {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(236, 72, 153, 0.18);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            font-size: 2.5rem;
+            color: var(--color-accent);
+        }
+        .item-galeria:hover .overlay-romantico {
+            opacity: 1;
+        }
+        .item-galeria:hover img {
+            transform: scale(1.08);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.22);
+        }
+
+        .item-galeria-content {
+            cursor: pointer;
+        }
+
+        /* Animación de revelación para elementos interactivos */
+        .revelado {
+            animation: fadeInOut 2s ease-out forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Lightbox CSS */
+        .lightbox-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(168, 85, 247, 0.18);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+        .lightbox-bg.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 18px;
+            box-shadow: 0 8px 40px rgba(168,85,247,0.25);
+            animation: lightboxIn 0.5s cubic-bezier(.4,2,.3,1);
+            user-select: none;
+        }
+        @keyframes lightboxIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 32px; right: 48px;
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            background: rgba(255,255,255,0.7);
+            border-radius: 50%;
+            padding: 0.2em 0.5em;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(168,85,247,0.12);
+            border: none;
+            z-index: 1100;
+            transition: background 0.2s;
+        }
+        .lightbox-close:hover {
+            background: var(--color-accent);
+            color: #fff;
+        }
+        .lightbox-msg {
+            position: absolute;
+            bottom: 48px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.85);
+            color: var(--color-secondary);
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 1em 2em;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(236,72,153,0.10);
+            z-index: 1100;
+            text-align: center;
+            animation: lightboxIn 0.7s cubic-bezier(.4,2,.3,1), fadeInMsg 1.2s cubic-bezier(.4,2,.3,1);
+        }
+        @keyframes fadeInMsg {
+            0% { opacity: 0; transform: scale(0.7); }
+            80% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Estilo para el reproductor de audio */
+        .reproductor-elegante::-webkit-media-controls-panel {
+            background-color: var(--color-secondary);
+            border-radius: 20px;
+        }
+        .reproductor-elegante::-webkit-media-controls-current-time-display,
+        .reproductor-elegante::-webkit-media-controls-time-remaining-display {
+            color: white;
+        }
+
+        /* *** ESTILOS PARA LA ANIMACIÓN DE EMPOJIS *** */
+        @keyframes floatAndFade {
+            0% { 
+            opacity: 1; 
+            transform: translate(0, 0) scale(1);
+            }
+            100% { 
+            opacity: 0; 
+            transform: translate(var(--x), var(--y)) scale(1.5); 
+            }
+        }
+
+        .emoji-flotante {
+            position: absolute;
+            font-size: 2rem; /* Tamaño grande de emoji */
+            pointer-events: none; /* Ignorar clicks */
+            animation: floatAndFade 1.5s ease-out forwards, emojiSpinColor 1.5s linear forwards;
+            z-index: 10; /* Asegurar que esté por encima de la imagen */
+        }
+        @media (min-width: 768px) { /* Por ejemplo, en pantallas medianas y grandes */
+    .grid-galeria {
+        /* Usamos display flex solo para centrar los elementos restantes */
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center; /* ESTA es la clave: centra los elementos en la línea */
+    }
+    
+        .item-galeria {
+            /* Aseguramos que los ítems sigan ocupando el espacio que tienen */
+            width: 220px; 
+        }
+    }
+        </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="text-center py-16 bg-gradient-to-b from-white to-gray-50 border-b-2 border-gray-200">
+        <h1 class="titulo-romance text-5xl md:text-7xl font-extrabold mb-2">
+            ✨ Para Mi Persona Favorita ✨
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-500 font-light mt-4">
+            Una galería de admiración y un mensaje secreto.
+        </p>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <div id="lightbox-bg" class="lightbox-bg">
+            <button id="lightbox-close" class="lightbox-close" title="Cerrar">×</button>
+            <img id="lightbox-img" class="lightbox-img" src="" alt="Foto ampliada" draggable="false">
+            <div id="lightbox-msg" class="lightbox-msg"></div>
+        </div>
+        
+        <section class="bg-white p-8 rounded-2xl shadow-xl mb-12 border-t-8 border-pink-400">
+            <div class="flex flex-col lg:flex-row items-center space-y-10 lg:space-y-0 lg:space-x-16">
+                <div class="lg:w-1/3">
+                    <img src="fotos/jas_00.jpg" 
+                            alt="Foto de la amiga" 
+                            class="w-full h-auto rounded-xl shadow-2xl border-4 border-pink-300 transition transform hover:scale-[1.03]">
+                </div>
+
+                <div class="lg:w-2/3 text-left text-gray-700">
+                    <h2 class="text-4xl font-bold mb-4 text-accent">¡Tú Eres la Obra de Arte! 🎨</h2>
+                    
+                    <p class="text-lg mb-8 text-gray-600">
+                        Sé que no tengo fotos contigo, pero tú tienes muchas donde te ves increíble. Quise reunirlas para hacerte un pequeño homenaje. Antes de verlas, hay un mensaje para ti:
+                    </p>
+
+                    <button id="btn-revelar" class="bg-accent hover:bg-violet-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105 uppercase tracking-wider">
+                        Toca para Desbloquear mi Admiración 🔓
+                    </button>
+
+                    <div id="mensaje-oculto" class="mt-8 p-6 bg-secondary bg-opacity-10 border-l-4 border-accent rounded-lg text-xl font-medium text-gray-800 hidden">
+                        <p>No necesito fotos a tu lado para saber que eres la persona más maravillosa, genuina y valiosa que conozco. Tu belleza va de la mano con tu increíble corazón. Espero que esta pequeña galería te haga sonreír. ¡Te quiero!</p>
+                    </div>
+
+                    <div id="musica-placeholder" class="mt-8">
+                        <h3 class="text-xl font-semibold text-gray-600 mb-2">Una Canción para Ti 🎶</h3>
+                        <audio id="miAudio" controls loop class="w-full mt-2 rounded-full reproductor-elegante">
+                            <source src="musica/musica_fondo.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el audio.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-16 text-center">
+            <h2 class="text-5xl font-extrabold mb-10 text-accent uppercase tracking-widest drop-shadow-lg">
+                💖 Las Joyas de Mi Jas 💖
+            </h2>
+            <p class="text-lg text-pink-500 mb-8 font-semibold animate-pulse">
+                Haz clic o toca una foto para ver la magia y un cumplido especial solo para ti.
+            </p>
+            
+            <div class="grid-galeria">
+                
+                <div class="item-galeria" data-compliment="perfeccion"> 
+                    <div class="item-galeria-content" style="position:relative;">
+                        <img src="fotos/jas_5.jpg" alt="Foto 1" class="rounded-lg shadow-md" draggable="false">
+                        <div class="overlay-romantico">❤️</div>
+                        <div class="p-2">
+                            <p class="text-sm text-gray-700 italic mb-1 mt-2 hidden">"Así se ve la perfección sin esfuerzo."</p>
+                            <span class="text-xs font-light text-secondary hidden">#EstiloPropio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item-galeria" data-compliment="sonrisa">
+                    <div class="item-galeria-content" style="position:relative;">
+                        <img src="fotos/jas_2.jpg" alt="Foto 2" class="rounded-lg shadow-md" draggable="false">
+                        <div class="overlay-romantico">💖</div>
+                        <div class="p-2">
+                            <p class="text-sm text-gray-700 italic mb-1 mt-2 hidden">"La foto que siempre me saca una sonrisa."</p>
+                            <span class="text-xs font-light text-secondary hidden">#Fascinante</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item-galeria" data-compliment="radiante">
+                    <div class="item-galeria-content" style="position:relative;">
+                        <img src="fotos/jas_3.jpg" alt="Foto 3" class="rounded-lg shadow-md" draggable="false">
+                        <div class="overlay-romantico">🌟</div>
+                        <div class="p-2">
+                            <p class="text-sm text-gray-700 italic mb-1 mt-2 hidden">"Un recordatorio de lo radiante que eres."</p>
+                            <span class="text-xs font-light text-secondary hidden">#Radiante</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item-galeria" data-compliment="elegancia">
+                    <div class="item-galeria-content" style="position:relative;">
+                        <img src="fotos/jas_6.jpg" alt="Foto 4" class="rounded-lg shadow-md" draggable="false">
+                        <div class="overlay-romantico">👑</div>
+                        <div class="p-2">
+                            <p class="text-sm text-gray-700 italic mb-1 mt-2 hidden">"Pareces sacada de una película. ¡Qué elegancia!"</p>
+                            <span class="text-xs font-light text-secondary hidden">#Elegancia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item-galeria" data-compliment="actitud">
+                    <div class="item-galeria-content" style="position:relative;">
+                        <img src="fotos/jaz_1.jpg" alt="Foto 5" class="rounded-lg shadow-md" draggable="false">
+                        <div class="overlay-romantico">🔥</div>
+                        <div class="p-2">
+                            <p class="text-sm text-gray-700 italic mb-1 mt-2 hidden">"No es una pose, es actitud de campeona."</p>
+                            <span class="text-xs font-light text-secondary hidden">#Actitud</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item-galeria" data-compliment="favorita">
+                    <div class="item-galeria-content" style="position:relative;">
+                        <img src="fotos/jas_4.jpg" alt="Foto 6" class="rounded-lg shadow-md" draggable="false">
+                        <div class="overlay-romantico">💖</div>
+                        <div class="p-2">
+                            <p class="text-sm text-gray-700 italic mb-1 mt-2 hidden">"Simplemente cautivadora. La mejor de todas."</p>
+                            <span class="text-xs font-light text-secondary hidden">#MiFavorita</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 bg-gray-200 mt-12 border-t border-gray-300">
+        <p class="text-sm text-gray-500">Hecho con mucho cariño y admiración de parte de Emerson. ❤️</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // EMOJIS flotantes por toda la página
+            const emojisGlobales = ['✨','💖','🌸','🌟','💯','🥰','😍','🌹','💜','😊','🔥','👑','💎','💛','😄','🚀'];
+            function lanzarEmojiGlobal() {
+                const emoji = document.createElement('span');
+                emoji.textContent = emojisGlobales[Math.floor(Math.random() * emojisGlobales.length)];
+                emoji.classList.add('emoji-flotante');
+                emoji.style.position = 'fixed';
+                emoji.style.left = `${Math.random() * 90 + 5}vw`;
+                emoji.style.top = `${Math.random() * 80 + 10}vh`;
+                emoji.style.fontSize = `${Math.random() * 1.5 + 1.5}rem`;
+                emoji.style.pointerEvents = 'none';
+                emoji.style.zIndex = 9999;
+                // Dispersión aleatoria
+                const randomX = (Math.random() * 200 - 100); // -100px a 100px
+                const randomY = (Math.random() * 300 - 200); // -200px a 100px
+                emoji.style.setProperty('--x', `${randomX}px`);
+                emoji.style.setProperty('--y', `${randomY}px`);
+                document.body.appendChild(emoji);
+                setTimeout(() => emoji.remove(), 1800);
+            }
+            // Lanzar emojis cada 0.8 segundos
+            setInterval(lanzarEmojiGlobal, 800);
+            
+            // Lightbox: mostrar foto en grande y mensaje
+            const lightboxBg = document.getElementById('lightbox-bg');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxMsg = document.getElementById('lightbox-msg');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            // Mensajes personalizados para cada foto
+            const mensajesLightbox = {
+                perfeccion: 'Así se ve la perfección sin esfuerzo. ✨',
+                sonrisa: 'La foto que siempre me saca una sonrisa. 😊',
+                radiante: 'Un recordatorio de lo radiante que eres. 🌟',
+                elegancia: 'Pareces sacada de una película. ¡Qué elegancia! 👑',
+                actitud: 'No es una pose, es actitud de campeona. 🔥',
+                favorita: 'Simplemente cautivadora. La mejor de todas. 🌹'
+            };
+
+            // Abrir lightbox al hacer clic en la imagen
+            document.querySelectorAll('.item-galeria-content img').forEach(img => {
+                img.addEventListener('click', function(e) {
+                    const item = this.closest('.item-galeria');
+                    const tipo = item.getAttribute('data-compliment');
+                    lightboxImg.src = this.src;
+                    lightboxMsg.textContent = mensajesLightbox[tipo] || '';
+                    lightboxBg.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            // Cerrar lightbox
+            lightboxClose.addEventListener('click', function() {
+                lightboxBg.classList.remove('active');
+                lightboxImg.src = '';
+                lightboxMsg.textContent = '';
+                document.body.style.overflow = '';
+            });
+            // Cerrar lightbox al hacer clic fuera de la imagen
+            lightboxBg.addEventListener('click', function(e) {
+                if (e.target === lightboxBg) {
+                    lightboxClose.click();
+                }
+            });
+            // Cerrar con ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightboxBg.classList.contains('active')) {
+                    lightboxClose.click();
+                }
+            });
+            
+            const btnRevelar = document.getElementById('btn-revelar');
+            const mensajeOculto = document.getElementById('mensaje-oculto');
+            const miAudio = document.getElementById('miAudio'); 
+
+            
+            // Lógica para el mensaje principal (revelación con un solo clic y reproducción de audio)
+            btnRevelar.addEventListener('click', () => {
+                if (mensajeOculto.classList.contains('hidden')) {
+                    mensajeOculto.classList.remove('hidden');
+                    mensajeOculto.classList.add('revelado');
+                    btnRevelar.textContent = "Mensaje Revelado. Vuelve a Tocar.";
+                    // Corregido para usar la variable CSS --color-primary
+                    document.body.style.background = 'var(--color-primary)'; 
+
+                    // Iniciar el audio al revelar el mensaje
+                    miAudio.play().catch(error => {
+                        console.log("La reproducción automática fue bloqueada por el navegador. Error: " + error);
+                    });
+
+                } else {
+                    mensajeOculto.classList.add('hidden');
+                    mensajeOculto.classList.remove('revelado');
+                    btnRevelar.textContent = "Toca para Desbloquear mi Admiración 🔓";
+                    // Regresamos al gradiente original
+                    document.body.style.background = 'var(--color-gradient)';
+                }
+            });
+
+            // Lógica para la Galería de Fotos (Doble Click/Doble Toque para REVELAR FRASES y EMOJIS)
+            const galleryItems = document.querySelectorAll('.item-galeria-content');
+            const DBL_CLICK_DELAY = 300; 
+
+            galleryItems.forEach(item => {
+                const phrases = item.querySelectorAll('p, span');
+                let lastClick = 0;
+
+                const togglePhrases = () => {
+                    phrases.forEach(phrase => {
+                        if (phrase.parentElement.classList.contains('p-2')) {
+                            phrase.classList.toggle('hidden');
+                        }
+                    });
+                };
+
+                // 1. Manejar Doble Clic (Mouse)
+                item.addEventListener('dblclick', (e) => {
+                    e.preventDefault(); 
+                    togglePhrases();
+                });
+
+                // 2. Manejar Doble Toque (Touch/Mobile)
+                item.addEventListener('touchstart', (e) => {
+                    const clickTime = new Date().getTime();
+                    const timeDifference = clickTime - lastClick;
+
+                    if (timeDifference > 0 && timeDifference <= DBL_CLICK_DELAY) {
+                        e.preventDefault(); 
+                        togglePhrases();
+                    }
+                    lastClick = clickTime;
+                });
+            });
+        });
+
+    
+    
+ 
+    </script>
+</body>
+</html>
+      
